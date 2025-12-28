@@ -15,6 +15,9 @@ func main() {
 			panic(err)
 		}
 		command = strings.TrimSuffix(command, "\n")
+		if command == "exit" {
+			break
+		}
 		fmt.Printf("%s: command not found\n", command)
 	}
 }
