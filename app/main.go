@@ -4,8 +4,15 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"slices"
 	"strings"
 )
+
+var builtinsCommand = []string{
+	"echo",
+	"exit",
+	"type",
+}
 
 func main() {
 	for {
@@ -15,12 +22,18 @@ func main() {
 			panic(err)
 		}
 		command = strings.TrimSuffix(command, "\n")
-		if command == "exit" {
+		if command, found := strings.CutPrefix(command, "type "); found {
+			if slices.Contains(builtinsCommand, command) {
+				printBuiltinCommand(command)
+			} else {
+				printBuiltinCommandNotFound(command)
+			}
+		} else if command == "exit" {
 			break
-		} else if strings.HasPrefix(command, "echo ") {
-			fmt.Println(strings.TrimPrefix(command, "echo "))
+		} else if msg, found := strings.CutPrefix(command, "echo "); found {
+			echoMsg(msg)
 		} else {
-			fmt.Printf("%s: command not found\n", command)
+			printCommandNotFound(command)
 		}
 	}
 }
