@@ -17,7 +17,10 @@ func main() {
 		command = strings.TrimSuffix(command, "\n")
 		if command == "exit" {
 			break
+		} else if strings.HasPrefix(command, "echo ") {
+			fmt.Println(strings.TrimPrefix(command, "echo "))
+		} else {
+			fmt.Printf("%s: command not found\n", command)
 		}
-		fmt.Printf("%s: command not found\n", command)
 	}
 }
