@@ -2,16 +2,15 @@ package main
 
 import (
 	"fmt"
+	"os/exec"
 )
 
-func printBuiltinCommand(command string) {
-	fmt.Printf("%s is a shell builtin\n", command)
-}
-
-func printCommandNotFound(command string) {
-	fmt.Printf("%s: command not found\n", command)
-}
-
-func echoMsg(msg string) {
-	fmt.Println(msg)
+func handleTypeCommand(command string) {
+	if builtinsCommand[command] {
+		printBuiltinCommand(command)
+	} else if execPath, err := exec.LookPath(command); err == nil {
+		echoMsg(fmt.Sprintf("%s is %s", command, execPath))
+	} else {
+		echoMsg(fmt.Sprintf("%s: not found", command))
+	}
 }
