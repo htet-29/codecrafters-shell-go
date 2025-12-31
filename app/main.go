@@ -29,11 +29,11 @@ func main() {
 		} else if msg, found := strings.CutPrefix(command, "echo "); found {
 			echoMsg(msg)
 		} else if commands := strings.Split(command, " "); len(commands) > 1 {
-			cmd := exec.Command(commands[0], commands[1:]...)
-			if err := cmd.Run(); err != nil {
-				echoMsg(fmt.Sprintf("Incorrect usage: %s", commands[0]))
+			out, err := exec.Command(commands[0], commands[1:]...).Output()
+			if err != nil {
+				echoMsg("Invalid Command!")
 			}
-			echoMsg(fmt.Sprintf("Program was passed %d args (including program name).", len(commands)))
+			echoMsg(string(out))
 		} else {
 			printCommandNotFound(command)
 		}
