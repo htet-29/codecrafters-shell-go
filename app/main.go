@@ -28,7 +28,7 @@ func main() {
 			if builtinsCommand[command] {
 				printBuiltinCommand(command)
 			} else if execPath, err := exec.LookPath(command); err == nil {
-				fmt.Println(command + "is " + execPath)
+				fmt.Println(command + " is " + execPath)
 			}
 		} else if msg, found := strings.CutPrefix(command, "echo "); found {
 			echoMsg(msg)
