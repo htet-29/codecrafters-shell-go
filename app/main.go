@@ -19,7 +19,7 @@ func main() {
 		if input == "exit" {
 			break
 		} else if name, found := strings.CutPrefix(input, "type "); found {
-			locateExecutable(name)
+			printExecutable(name)
 		} else if _, isExec := isExecutable(input); isExec {
 			args := strings.Split(input, " ")
 			executeCommand(args[0], args[1:]...)

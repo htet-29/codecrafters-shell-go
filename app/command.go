@@ -11,9 +11,10 @@ var builtinsCommand = map[string]bool{
 	"echo": true,
 	"exit": true,
 	"type": true,
+	"pwd":  true,
 }
 
-func locateExecutable(executable string) {
+func printExecutable(executable string) {
 	if builtinsCommand[executable] {
 		fmt.Printf("%s is a shell builtin\n", executable)
 	} else if execPath, isExec := isExecutable(executable); isExec {
