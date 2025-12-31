@@ -33,6 +33,7 @@ func main() {
 			if err := cmd.Run(); err != nil {
 				echoMsg(fmt.Sprintf("Incorrect usage: %s", commands[0]))
 			}
+			echoMsg(fmt.Sprintf("Program was passed %d args (including program name).", len(commands)))
 		} else {
 			printCommandNotFound(command)
 		}
