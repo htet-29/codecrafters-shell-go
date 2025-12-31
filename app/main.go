@@ -4,14 +4,14 @@ import (
 	"bufio"
 	"fmt"
 	"os"
-	"slices"
+	"os/exec"
 	"strings"
 )
 
-var builtinsCommand = []string{
-	"echo",
-	"exit",
-	"type",
+var builtinsCommand = map[string]bool{
+	"echo": true,
+	"exit": true,
+	"type": true,
 }
 
 func main() {
@@ -21,15 +21,15 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		command = strings.TrimSuffix(command, "\n")
-		if command, found := strings.CutPrefix(command, "type "); found {
-			if slices.Contains(builtinsCommand, command) {
-				printBuiltinCommand(command)
-			} else {
-				locateExecutableAndPrint(command)
-			}
-		} else if command == "exit" {
+		command = strings.TrimSpace(command)
+		if command == "exit" {
 			break
+		} else if command, found := strings.CutPrefix(command, "type "); found {
+			if builtinsCommand[command] {
+				printBuiltinCommand(command)
+			} else if execPath, err := exec.LookPath(command); err == nil {
+				fmt.Println(command + "is " + execPath)
+			}
 		} else if msg, found := strings.CutPrefix(command, "echo "); found {
 			echoMsg(msg)
 		} else {

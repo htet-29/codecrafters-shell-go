@@ -2,8 +2,6 @@ package main
 
 import (
 	"fmt"
-	"os"
-	"path/filepath"
 )
 
 func printBuiltinCommand(command string) {
@@ -16,27 +14,4 @@ func printCommandNotFound(command string) {
 
 func echoMsg(msg string) {
 	fmt.Println(msg)
-}
-
-func locateExecutableAndPrint(command string) {
-	pathEnv := os.Getenv("PATH")
-	paths := filepath.SplitList(pathEnv)
-	for _, path := range paths {
-		exec := path + "/" + command
-		if isExecutable(exec) {
-			echoMsg(fmt.Sprintf("%s is %s", command, exec))
-			return
-		}
-	}
-	echoMsg(fmt.Sprintf("%s: not found", command))
-}
-
-func isExecutable(path string) bool {
-
-	info, err := os.Stat(path)
-	if err != nil {
-		return false
-	}
-
-	return info.Mode().IsRegular() && (info.Mode()&0111 != 0)
 }
