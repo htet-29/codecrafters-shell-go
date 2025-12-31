@@ -14,3 +14,11 @@ func handleTypeCommand(command string) {
 		echoMsg(fmt.Sprintf("%s: not found", command))
 	}
 }
+
+// func findExecutables(command string) error {
+// 	execPath, err := exec.LookPath(command)
+// 	if err != nil {
+// 		return err
+// 	}
+// 	exec.Command(execPath)
+// }

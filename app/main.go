@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"os/exec"
 	"strings"
 )
 
@@ -27,6 +28,11 @@ func main() {
 			handleTypeCommand(command)
 		} else if msg, found := strings.CutPrefix(command, "echo "); found {
 			echoMsg(msg)
+		} else if commands := strings.Split(command, " "); len(commands) > 1 {
+			cmd := exec.Command(commands[0], commands[1:]...)
+			if err := cmd.Run(); err != nil {
+				echoMsg(fmt.Sprintf("Incorrect usage: %s", commands[0]))
+			}
 		} else {
 			printCommandNotFound(command)
 		}
