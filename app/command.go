@@ -41,3 +41,8 @@ func isExecutable(cmd string) (string, bool) {
 	}
 	return execPath, true
 }
+
+func printWorkingDirectory() {
+	dir, _ := os.Getwd()
+	fmt.Println(dir)
+}

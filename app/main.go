@@ -20,6 +20,8 @@ func main() {
 			break
 		} else if name, found := strings.CutPrefix(input, "type "); found {
 			printExecutable(name)
+		} else if input == "pwd" {
+			printWorkingDirectory()
 		} else if _, isExec := isExecutable(input); isExec {
 			args := strings.Split(input, " ")
 			executeCommand(args[0], args[1:]...)
