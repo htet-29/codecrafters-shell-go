@@ -26,7 +26,7 @@ func main() {
 			if slices.Contains(builtinsCommand, command) {
 				printBuiltinCommand(command)
 			} else {
-				printBuiltinCommandNotFound(command)
+				locateExecutableAndPrint(command)
 			}
 		} else if command == "exit" {
 			break
