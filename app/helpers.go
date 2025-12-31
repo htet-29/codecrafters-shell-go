@@ -24,7 +24,7 @@ func locateExecutableAndPrint(command string) {
 	for _, path := range paths {
 		exec := path + "/" + command
 		if isExecutable(exec) {
-			echoMsg(fmt.Sprintf("%s is %s", command, path))
+			echoMsg(fmt.Sprintf("%s is %s", command, exec))
 			return
 		}
 	}
