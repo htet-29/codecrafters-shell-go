@@ -33,7 +33,7 @@ func main() {
 			if err != nil {
 				echoMsg("Invalid Command!")
 			}
-			echoMsg(string(out))
+			fmt.Print(string(out))
 		} else {
 			printCommandNotFound(command)
 		}
