@@ -4,38 +4,27 @@ import (
 	"bufio"
 	"fmt"
 	"os"
-	"os/exec"
 	"strings"
 )
-
-var builtinsCommand = map[string]bool{
-	"echo": true,
-	"exit": true,
-	"type": true,
-}
 
 func main() {
 	for {
 		fmt.Print("$ ")
-		command, err := bufio.NewReader(os.Stdin).ReadString('\n')
+		input, err := bufio.NewReader(os.Stdin).ReadString('\n')
 		if err != nil {
 			panic(err)
 		}
-		command = strings.TrimSpace(command)
-		if command == "exit" {
+
+		input = strings.TrimSpace(input)
+		if input == "exit" {
 			break
-		} else if command, found := strings.CutPrefix(command, "type "); found {
-			handleTypeCommand(command)
-		} else if msg, found := strings.CutPrefix(command, "echo "); found {
-			echoMsg(msg)
-		} else if commands := strings.Split(command, " "); len(commands) > 1 {
-			out, err := exec.Command(commands[0], commands[1:]...).Output()
-			if err != nil {
-				echoMsg("Invalid Command!")
-			}
-			fmt.Print(string(out))
+		} else if name, found := strings.CutPrefix(input, "type "); found {
+			locateExecutable(name)
+		} else if _, isExec := isExecutable(input); isExec {
+			args := strings.Split(input, " ")
+			executeCommand(args[0], args[1:]...)
 		} else {
-			printCommandNotFound(command)
+			fmt.Printf("%s: command not found\n", input)
 		}
 	}
 }
