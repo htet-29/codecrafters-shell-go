@@ -48,7 +48,16 @@ func printWorkingDirectory() {
 	fmt.Println(dir)
 }
 
-func changinDirectory(dir string) {
+func changeDirectory(dir string) {
+	if dir == "~" {
+		home := os.Getenv("HOME")
+		err := os.Chdir(home)
+		if err != nil {
+			fmt.Printf("cd: %s: No such file or directory\n", dir)
+		}
+		return
+	}
+
 	err := os.Chdir(dir)
 	if err != nil {
 		fmt.Printf("cd: %s: No such file or directory\n", dir)

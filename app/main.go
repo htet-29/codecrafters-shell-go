@@ -23,7 +23,7 @@ func main() {
 		} else if input == "pwd" {
 			printWorkingDirectory()
 		} else if dir, found := strings.CutPrefix(input, "cd "); found {
-			changinDirectory(dir)
+			changeDirectory(dir)
 		} else if _, isExec := isExecutable(input); isExec {
 			args := strings.Split(input, " ")
 			executeCommand(args[0], args[1:]...)
