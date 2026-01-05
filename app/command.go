@@ -12,6 +12,7 @@ var builtinsCommand = map[string]bool{
 	"exit": true,
 	"type": true,
 	"pwd":  true,
+	"cd":   true,
 }
 
 func printExecutable(executable string) {
@@ -45,4 +46,11 @@ func isExecutable(cmd string) (string, bool) {
 func printWorkingDirectory() {
 	dir, _ := os.Getwd()
 	fmt.Println(dir)
+}
+
+func changinDirectory(dir string) {
+	err := os.Chdir(dir)
+	if err != nil {
+		fmt.Printf("cd: %s: No such file or directory\n", dir)
+	}
 }
