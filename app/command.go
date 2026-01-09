@@ -29,6 +29,7 @@ func executeCommand(name string, args ...string) {
 	cmd := exec.Command(name, args...)
 	out, err := cmd.Output()
 	if err != nil {
+		fmt.Println(args)
 		fmt.Fprintf(os.Stderr, "failed to execute command!: %v\n", err)
 		return
 	}
@@ -68,6 +69,7 @@ func changeDirectory(dir string) {
 func parseInput(input string) []string {
 	var args []string
 	var currentArg []rune
+	isEscaped := false
 	hasContent := false // track if we've started a word (even an empty quoted one)
 
 	runes := []rune(input)
@@ -76,8 +78,13 @@ func parseInput(input string) []string {
 	for i := range len(runes) {
 		char := runes[i]
 
+		if char == '\\' && quoteMode == 0 {
+			isEscaped = true
+			continue
+		}
+
 		// if not in quote mode, start quote mode
-		if quoteMode == 0 {
+		if quoteMode == 0 && !isEscaped {
 			if char == '"' || char == '\'' {
 				quoteMode = char
 				hasContent = true
@@ -92,10 +99,11 @@ func parseInput(input string) []string {
 
 			// Inside quotes: take everthin litterally
 			currentArg = append(currentArg, char)
+			isEscaped = false
 			continue
 		}
 
-		// Outside quotes
+		// Outside quotes and found whitespace
 		if quoteMode == 0 && (char == ' ' || char == '\t') {
 			// if we have content, finish the current word
 			if hasContent || len(currentArg) > 0 {
@@ -107,6 +115,7 @@ func parseInput(input string) []string {
 			// Normal character
 			currentArg = append(currentArg, char)
 			hasContent = true
+			isEscaped = false
 		}
 
 	}
