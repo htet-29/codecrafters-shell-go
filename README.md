@@ -1,5 +1,3 @@
-[![progress-banner](https://backend.codecrafters.io/progress/shell/f95e5148-b856-4a56-ab8d-9cfc8d6d081d)](https://app.codecrafters.io/users/codecrafters-bot?r=2qF)
-
 This is a starting point for Go solutions to the
 ["Build Your Own Shell" Challenge](https://app.codecrafters.io/courses/shell/overview).
 

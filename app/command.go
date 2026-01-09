@@ -25,10 +25,11 @@ func printExecutable(executable string) {
 	}
 }
 
-func executeCommand(cmd string, args ...string) {
-	out, err := exec.Command(cmd, args...).Output()
+func executeCommand(name string, args ...string) {
+	cmd := exec.Command(name, args...)
+	out, err := cmd.Output()
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "failed to execute command!")
+		fmt.Fprintf(os.Stderr, "failed to execute command!: %v\n", err)
 		return
 	}
 	fmt.Print(string(out))
@@ -62,4 +63,48 @@ func changeDirectory(dir string) {
 	if err != nil {
 		fmt.Printf("cd: %s: No such file or directory\n", dir)
 	}
+}
+
+func parseInput(input string) []string {
+	var args []string
+	var currentArg []rune
+	inQuote := false
+	hasContent := false // track if we've started a word (even an empty quoted one)
+
+	runes := []rune(input)
+	for i := range len(runes) {
+		char := runes[i]
+
+		if char == '\'' {
+			inQuote = !inQuote
+			hasContent = true // '' creates an empty string, which is content
+			continue
+		}
+
+		if inQuote {
+			// Inside quotes: take everthin litterally
+			currentArg = append(currentArg, char)
+		} else {
+			// Outside quotes
+			if char == ' ' || char == '\t' {
+				// if we have content, finish the current word
+				if hasContent || len(currentArg) > 0 {
+					args = append(args, string(currentArg))
+					currentArg = []rune{}
+					hasContent = false
+				}
+			} else {
+				// Normal character
+				currentArg = append(currentArg, char)
+				hasContent = true
+			}
+		}
+	}
+
+	// Add the final word if the line didn't end in a space
+	if hasContent || len(currentArg) > 0 {
+		args = append(args, string(currentArg))
+	}
+
+	return args
 }

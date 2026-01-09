@@ -15,18 +15,26 @@ func main() {
 			panic(err)
 		}
 
-		input = strings.TrimSpace(input)
-		if input == "exit" {
+		input = strings.TrimSuffix(input, "\n")
+		args := parseInput(input)
+
+		command := args[0]
+		para := args[1:]
+
+		if command == "exit" {
 			break
-		} else if name, found := strings.CutPrefix(input, "type "); found {
-			printExecutable(name)
-		} else if input == "pwd" {
+		} else if command == "type" {
+			if len(para) > 1 {
+				fmt.Println("type: accept only one argument.")
+				continue
+			}
+			printExecutable(para[0])
+		} else if command == "pwd" {
 			printWorkingDirectory()
-		} else if dir, found := strings.CutPrefix(input, "cd "); found {
-			changeDirectory(dir)
-		} else if _, isExec := isExecutable(input); isExec {
-			args := strings.Split(input, " ")
-			executeCommand(args[0], args[1:]...)
+		} else if command == "cd" {
+			changeDirectory(para[0])
+		} else if _, isExec := isExecutable(command); isExec {
+			executeCommand(command, para...)
 		} else {
 			fmt.Printf("%s: command not found\n", input)
 		}
