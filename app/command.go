@@ -69,13 +69,21 @@ func parseInput(input string) []string {
 	var args []string
 	var currentArg []rune
 	inQuote := false
+	isDouble := false
 	hasContent := false // track if we've started a word (even an empty quoted one)
 
 	runes := []rune(input)
 	for i := range len(runes) {
 		char := runes[i]
 
-		if char == '\'' {
+		if char == '"' {
+			isDouble = !isDouble
+			inQuote = !inQuote
+			hasContent = true
+			continue
+		}
+
+		if char == '\'' && !isDouble {
 			inQuote = !inQuote
 			hasContent = true // '' creates an empty string, which is content
 			continue
