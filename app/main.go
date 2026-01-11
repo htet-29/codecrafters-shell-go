@@ -36,7 +36,7 @@ func main() {
 		} else if _, isExec := isExecutable(command); isExec {
 			executeCommand(command, para...)
 		} else {
-			fmt.Printf("%s: command not found\n", input)
+			fmt.Printf("%s: command not found\n", command)
 		}
 	}
 }
