@@ -1,5 +1,7 @@
 package main
 
+import "slices"
+
 func parseInput(input string) []string {
 	var args []string
 	var currentArg []rune
@@ -9,17 +11,25 @@ func parseInput(input string) []string {
 	runes := []rune(input)
 	var quoteMode rune // tract " or '
 
+	escapedChars := []rune{
+		'"', '\\',
+	}
+
 	for i := range len(runes) {
 		char := runes[i]
 
 		if isEscaped {
-			currentArg = append(currentArg, char)
+			if quoteMode == '"' && !slices.Contains(escapedChars, char) {
+				currentArg = append(currentArg, '\\', char)
+			} else {
+				currentArg = append(currentArg, char)
+			}
 			hasContent = true
 			isEscaped = false
 			continue
 		}
 
-		if char == '\\' && quoteMode == 0 {
+		if char == '\\' && quoteMode != '\'' {
 			isEscaped = true
 			continue
 		}
