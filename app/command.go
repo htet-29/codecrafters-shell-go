@@ -37,7 +37,6 @@ func executeCommand(name string, args ...string) {
 }
 
 func isExecutable(cmd string) (string, bool) {
-	// cmd, _, _ = strings.Cut(cmd, " ")
 	execPath, err := exec.LookPath(cmd)
 	if err != nil {
 		return "", false
